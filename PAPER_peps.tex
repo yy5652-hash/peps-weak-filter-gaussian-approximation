@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+%\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\fA}{\mathfrak A}
+\newcommand{\Dp}{\Delta_{+}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+
+\title{Weak filters preserve Gaussian local approximation of PEPS projectors at every support size}
+\author{Yi Yu \\ New York University}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a projected entangled pair state on a finite graph of maximum degree at most $\Delta$, with a maximally entangled pair of arbitrary finite dimension on every edge and, at every vertex, an injective map whose Gram matrix has condition number at most $1+\eta$. Fixed product boundary vectors are allowed, and physical dimensions are arbitrary. We prove that if $\eta\Delta\le1/64$, the normalized rank-one projector $P$ on $N$ vertices satisfies
+\[
+\inf_{K=K^\dagger\in\cL_k}\|P-K\|\le 2\exp\!\big[-b\,k^2/(\Delta N)\big]\qquad\text{for every }1\le k\le N,
+\]
+where $\cL_k$ is the span of operators acting on at most $k$ vertices, the norm is the operator norm, and $b>0$ is a universal constant. As a consequence, if arbitrary local measurements are made and each outcome receives a real score, with range at most one at every vertex, then the total score $S$ satisfies $\Pr(S\le a)\Pr(S\ge a+t)\le\exp[-bt^2/(4\Delta N)]$ for all $a$ and $t\ge0$, and has Gaussian tails of variance proxy $O(\Delta N)$ about its median and its mean. The proof dresses the Bell product by an explicit unitary path that turns it into the filtered vector and has quasi-local generators. It then runs the small-error quantum search algorithm of Buhrman, Cleve, de Wolf and Zalka over the commuting dressed edge tests, and truncates the resulting operator by its total support. This gives an all-support-size Gaussian estimate for weakly filtered PEPS on arbitrary bounded-degree graphs.
+\end{abstract}
+
+\section{Introduction}
+
+Anshu and Metger \cite{AM23} showed that approximating the projector onto a many-body state by sums of few-site operators yields concentration bounds for measurement outcomes. They obtained such approximations for several classes of states, among them shallow circuits and injective matrix product states (MPS). For injective MPS their Lemma~3.3 gives Gaussian error when the support size $k$ satisfies $k\le c_2(\alpha)\,n^{1-\alpha}$, and they asked about arbitrary deviations \cite[\S1.2 and Lemma~3.3]{AM23}.  Here we treat projected entangled pair states (PEPS) \cite{VC04,PVCW08,CPSV21} on arbitrary graphs of bounded degree, in the perturbative regime where every tensor is close to a multiple of an isometry. We use the following notation: $\cL_k$ is the linear span of operators that act on at most $k$ vertices (tensor factors), extended by the identity, the supports may be disconnected, and the number of summands is unrestricted; for a projector $P$,
+\[
+D_k(P)=\inf_{K=K^\dagger\in\cL_k}\|P-K\|.
+\]
+All norms of operators are operator norms. Always $D_k(P)\le1/2$, by $K=I/2$.
+
+\subsection{Main result}
+
+Let $G=(V,E)$ be a finite simple graph with $N=|V|\ge1$ vertices, all of degree at most $\Delta$, where $\Delta\ge1$ is an integer (an upper bound, so edgeless graphs are included). Every PEPS on $G$ can be written as $(\bigotimes_vA_v)\Omega$, where $\Omega$ is a product of maximally entangled pairs on the edges and $A_v$ maps the virtual legs at $v$ to the physical space at $v$ \cite{VC04,CPSV21}. Our hypothesis is that each $A_v$ is close to a multiple of an isometry. Equivalently, after the polar decomposition $A_v=V_vF_v$ the positive \emph{filter} $F_v$ is close to a scalar; we call such states weakly filtered Bell PEPS (Definition~\ref{def:peps}).
+
+\begin{theorem}\label{thm:main}
+There is a universal constant $b>0$ with the following property. Let $\psi$ be a weakly filtered Bell PEPS on $G$ with filter strength $\eta$ (Definition~\ref{def:peps}), with arbitrary finite bond and physical dimensions and possibly fixed product boundary vectors, and let $P=|\psi\rangle\langle\psi|/\|\psi\|^2$. If $\eta\Delta\le1/64$, then for every integer $1\le k\le N$
+\begin{equation}\label{eq:main}
+D_k(P)\le 2\exp\!\Big[-\frac{b\,k^2}{\Delta N}\Big]
+\qquad\text{and}\qquad
+D_k(P)\le \exp\!\Big[-\frac{b\,k^2}{2\Delta N}\Big].
+\end{equation}
+One may take $b=1/(384C_{\rm s}^2)$ (so $b\le1/384$), where $C_{\rm s}$ is the universal constant in the small-error search bound (Lemma~\ref{lem:search}).
+\end{theorem}
+
+The constant $b$ does not depend on $G$, $N$, $\Delta$, $\eta$, the bond or physical dimensions, or the boundary vectors. We leave its numerical value unspecified because we do not evaluate $C_{\rm s}$ for the precise unitary decision-oracle convention of Lemma~\ref{lem:search}. Theorem~\ref{thm:main} implies Gaussian concentration for product measurements with bounded scores, in the way Anshu and Metger derive concentration from projector approximation \cite{AM23}.
+
+\begin{corollary}\label{cor:meas}
+Under the hypotheses of Theorem~\ref{thm:main}, measure every vertex with a local POVM with finitely many outcomes and assign real scores $f_v$ whose values at each $v$ lie in an interval of length one. Let $S=\sum_vf_v$ be the total score of the outcome string. Then for every $a\in\mathbb R$ and $t\ge0$
+\begin{equation}\label{eq:cat}
+\Pr(S\le a)\,\Pr(S\ge a+t)\le\exp\!\Big[-\frac{b\,t^2}{4\Delta N}\Big].
+\end{equation}
+Consequently, for a median $m$ of $S$, $\Pr(|S-m|\ge t)\le4\exp[-bt^2/(4\Delta N)]$, and $\Pr(|S-\mathbb ES|\ge t)\le4e^{4\pi}\exp[-bt^2/(16\Delta N)]$.
+\end{corollary}
+
+Scores of range at most $w$ follow by replacing $t$ by $t/w$, and general outcome spaces follow by binning (Remark~\ref{rem:binning}). Some bound on the score range is necessary (Remark~\ref{rem:width}). Inequality \eqref{eq:cat} says that, along a sequence of bounded-degree graphs, two events separated by a fixed fraction of $N$ in a bounded-score sum cannot both keep probability bounded away from zero: weak local filtering does not create macroscopic superpositions in such observables.
+
+\subsection{Method and relation to earlier work}
+
+When $\eta=0$ the vector is a product of Bell pairs up to local isometries. Including the local range tests, its projector is the joint zero-defect projector of $M=|E|+N$ commuting tests, each supported on at most two vertices, as implemented by the embedding in \S\ref{sec:proof}. The small-error quantum search algorithm \cite{BCWZ99} decides whether all $M$ tests pass, with error $\epsilon$, using $O(\sqrt{M\log(1/\epsilon)})$ oracle calls. Read as an operator, its acceptance effect is a sum of operators on $O(\sqrt{M\log(1/\epsilon)})$ vertices, at distance at most $\epsilon$ from $P$. With $M=O(\Delta N)$ this already gives the Gaussian form \eqref{eq:main} at $\eta=0$. The point of Theorem~\ref{thm:main} is that weak filters preserve it.
+
+We begin by constructing, in \S\ref{sec:flow}, a unitary path $U(t)$ with $U(1)\Omega=e^H\Omega/\|e^H\Omega\|$, where $H=\sum_vh_v$ collects the centered logarithms of the filters. Its generator is a sum of anti-Hermitian terms attached to vertex sets $S$, the term of order $n$ having $|S|\le n$ and rooted norm sums decaying geometrically in $n$. This is a moving-frame flow in imaginary time. It is close in spirit to the convergent local perturbation theory around product states and to locality-preserving spectral flows \cite{Yar05,HW05,BMNS12,DRS17}, but here the reference vector is a product of entangled edge pairs and only the vector, not a Hamiltonian, is transported. Conjugating the edge tests by $U(1)$ gives commuting tests whose joint zero-defect space is spanned by the filtered vector. Each dressed test is quasi-local: \S\ref{sec:dressed} expands it by total weight, with a support of $O(\Delta n)$ vertices and norm $O(\eta)\,(C\Delta\eta)^{n-1}$ at weight $n$. In \S\ref{sec:proof} we run the search circuit with the dressed tests as oracle and keep only the products whose \emph{total} weight over all oracle calls fits the support budget $k$. The weighted norm budget of a single dressed call is $1+O(\eta)$, so the discarded part is exponentially small in $k/\Delta$, while the number of calls is only $O(k)$.
+
+Approximating ground-space projectors of frustration-free systems by structured operators is the theme of the detectability lemma \cite{AALV09,AAV16} and of the approximate ground-space projectors used in area-law proofs \cite{AAG22}. In those works the approximant is a product or a Chebyshev polynomial of local projectors, and the quantity controlled is its error or its entanglement rank. Here the summands themselves must act on few vertices. The approximant is built from a quantum query algorithm rather than from a polynomial with explicit coefficients: each oracle call is a single unitary that is a direct sum over addresses, so its cost does not grow with the number of tests. For injective PEPS, $\psi$ is the unique ground state of a frustration-free parent Hamiltonian \cite{PVCW08,SCP10,CPSV21}, and spectral gaps of such Hamiltonians are studied for instance in \cite{KLP19}. The dressed tests form a commuting frustration-free family with unique joint ground state $\psi$, but they are quasi-local rather than few-body, and their tails are handled by the support truncation of \S\ref{sec:proof}.
+
+Related recent work includes evaluation of local observables for strongly injective PEPS \cite{HWM25}, rigorous tensor-network belief propagation and algorithmic locality \cite{Mid26}, and boundary-state factorization criteria with applications to spectral gaps \cite{Kas26}. The present argument uses no ordering of the vertices and applies to every graph under the stated perturbative hypothesis. On a path, weakly filtered Bell PEPS are MPS with near-isometric tensors. To the best of our knowledge, the dimension-independent all-$k$ operator-norm estimate for weakly filtered Bell PEPS in Theorem~\ref{thm:main} has not appeared previously.
+
+\section{Setting, statement and remarks}\label{sec:setting}
+
+For every edge $e=\{u,v\}$ fix an integer $d_e\ge1$ and a two-leg space $\mathbb C^{d_e}_{(u)}\otimes\mathbb C^{d_e}_{(v)}$, one leg at each endpoint, carrying the normalized maximally entangled vector $\omega_e=d_e^{-1/2}\sum_{a=1}^{d_e}|a\rangle|a\rangle$. The virtual space at $v$ is $\cV_v=\bigotimes_{e\ni v}\mathbb C^{d_e}_{(v)}$, which is $\mathbb C$ if $v$ is isolated. The total virtual space has two groupings,
+\[
+\cV=\bigotimes_{v\in V}\cV_v=\bigotimes_{e\in E}\big(\mathbb C^{d_e}_{(u)}\otimes\mathbb C^{d_e}_{(v)}\big),
+\qquad \Omega=\bigotimes_{e\in E}\omega_e ,
+\]
+by vertices and by edges.
+
+\begin{definition}\label{def:peps}
+A \emph{weakly filtered Bell PEPS with filter strength $\eta\ge0$} is given by finite-dimensional physical spaces $\cH_v$, boundary spaces $\cB_v$ (possibly $\mathbb C$), unit vectors $\beta_v\in\cB_v$, and linear maps $A_v:\cV_v\otimes\cB_v\to\cH_v$ with
+\[
+\lambda_{\max}(A_v^\dagger A_v)\le(1+\eta)\,\lambda_{\min}(A_v^\dagger A_v),\qquad\lambda_{\min}(A_v^\dagger A_v)>0 .
+\]
+Its vector is $\psi=(\bigotimes_vA_v)(\Omega\otimes\bigotimes_v\beta_v)\in\bigotimes_v\cH_v$. It is nonzero because $\bigotimes_vA_v$ is injective.
+\end{definition}
+
+The boundary vectors form a product over vertices but may be entangled among the boundary legs of one vertex. Scalar multiples of $A_v$ do not change $P$.
+
+\begin{remark}[conventions]\label{rem:conv}
+(i) Loops and parallel edges can be included: a loop at $v$ carries a fixed maximally entangled vector of two legs of $v$, which can be absorbed into $\beta_v$ (Lemma~\ref{lem:boundary}), and parallel edges between $u$ and $v$ can be bundled into one edge of bond dimension equal to the product. (ii) The neighborhood estimates use $\Dp:=\Delta+1$, which bounds the size of a closed neighborhood of a single vertex. (iii) We use the theorem with any upper bound $\Delta\ge1$ on the degrees; this is needed for edgeless graphs, where the state is a product state. The condition $\eta\Delta\le1/64$ must hold for this chosen upper bound.
+\end{remark}
+
+\begin{remark}[product boundary is needed]\label{rem:ghz}
+Entangled boundary data can produce cat states. Take the edgeless graph on $N\ge2$ vertices, $\cB_v=\cH_v=\mathbb C^2$, $A_v=I$, and replace the product $\bigotimes_v\beta_v$ by the GHZ vector $(|0\cdots0\rangle+|1\cdots1\rangle)/\sqrt2$. Then $P$ is the GHZ projector. Every operator in $\cL_{N-1}$ has zero matrix element between $|0\cdots0\rangle$ and $|1\cdots1\rangle$, since these differ at every vertex, while $P$ has the element $1/2$. Hence $D_{N-1}(P)\ge1/2$.
+\end{remark}
+
+\begin{remark}[the Gaussian form is attained at $\Delta=1$]\label{rem:sharp}
+Let $G$ be a perfect matching on $N=2m$ vertices, $d_e=2$, $\eta=0$ and $A_v=I$, so that $P=\bigotimes_e|\omega_e\rangle\langle\omega_e|$. For each edge pick a unit vector $\chi_{e,1}\perp\omega_e$, put $\chi_{e,0}=\omega_e$ and $\chi_x=\bigotimes_e\chi_{e,x_e}$ for $x\in\{0,1\}^m$. If $K=K^\dagger=\sum_iX_i\in\cL_k$, then $g(x)=\ip{\chi_x}{K\chi_x}$ is real, and each $\ip{\chi_x}{X_i\chi_x}$ depends only on the at most $k$ bits $x_e$ of edges meeting the support of $X_i$. Thus $g$ is a polynomial of degree at most $k$ on $\{0,1\}^m$, and $|g(x)-[x=0]|=|\ip{\chi_x}{(K-P)\chi_x}|\le\|K-P\|$. The small-error approximate-degree lower bound for the OR function gives degree at least $c\sqrt{m\log(1/\epsilon)}$ for $2^{-m}\le\epsilon\le1/3$, with a universal $c>0$; see \cite[Appendix~A, Theorem~17]{BCWZ99} and \cite[Theorem~1 and Section~2.2]{dW08}. Applied to the indicator of $x=0$ (the negation of OR), this gives $D_k(P)\ge\min\{1/3,\exp[-k^2/(c^2m)]\}$ for every $k<c\,m\sqrt{\log2}$. Indeed, if $D_k(P)<\epsilon_1\le1/3$, the polynomial $g$ built from a suitable $K$ has error below $\epsilon_1$, so the bound applies with $\epsilon'=\max\{\epsilon_1,2^{-m}\}$ and gives $\epsilon'\ge\exp[-k^2/(c^2m)]$; the restriction on $k$ makes the right side exceed $2^{-m}$, so $\epsilon_1\ge\exp[-k^2/(c^2m)]$. Let $\epsilon_1$ decrease to $D_k(P)$. Together with Theorem~\ref{thm:main}, this establishes the Gaussian dependence on $k^2/N$, up to universal constants, for support sizes above a constant multiple of $\sqrt N$ and below a sufficiently small fixed fraction of $N$. For smaller support sizes the lower bound is constant. No matching lower bound is asserted here throughout the remaining linear range or near $k=N$, where $D_N(P)=0$. The optimal dependence on $\Delta$ is not addressed here (\S\ref{sec:further}).
+\end{remark}
+
+\begin{remark}[a small example]\label{rem:path}
+On the path with vertices $a,m,z$ and qubit bonds, let the middle vertex carry the filter $I+|\phi^+\rangle\langle\phi^+|/257$ on its two qubits and the ends identity filters. Then $\eta\Delta=1030/66049<1/64$, and an exact rational computation (ancillary file \texttt{path3\_certificate.py}) gives $265225/1058844\le D_2(P)<62921/250000$. The lower bound is the matrix element of $P$ between two strings that differ at all three vertices. The upper bound is certified for $K=(Q_L+Q_R)/2-I/4$, where $Q_L,Q_R$ are the two Bell projectors, by exact positive-definiteness checks of $tI\pm(P-K)$.
+\end{remark}
+
+\section{A unitary carrying the Bell product to the filtered vector}\label{sec:flow}
+
+\subsection{Reductions}
+
+\begin{lemma}\label{lem:boundary}
+Let $A_v'=A_v(I\otimes|\beta_v\rangle):\cV_v\to\cH_v$. Then $\psi=(\bigotimes_vA_v')\Omega$, and $A_v'$ satisfies Definition~\ref{def:peps} with the same $\eta$ and trivial boundary space.
+\end{lemma}
+
+\begin{proof}
+The identity for $\psi$ is the definition. The map $\iota_v=I\otimes|\beta_v\rangle$ is an isometry, so $A_v'^\dagger A_v'=\iota_v^\dagger(A_v^\dagger A_v)\iota_v$ is a compression of $A_v^\dagger A_v$, and its spectrum lies in $[\lambda_{\min}(A_v^\dagger A_v),\lambda_{\max}(A_v^\dagger A_v)]$.
+\end{proof}
+
+From now on the boundary spaces are trivial. Rescale each $A_v$ so that $\lambda_{\min}(A_v^\dagger A_v)=1$ and take the polar decomposition $A_v=V_vF_v$, with $F_v=(A_v^\dagger A_v)^{1/2}$ and $V_v:\cV_v\to\cH_v$ an isometry. The spectrum of $\log F_v$ lies in $[0,\tfrac12\log(1+\eta)]$. Put
+\begin{equation}\label{eq:h}
+h_v=\log F_v-\tfrac14\log(1+\eta)\,I,\qquad H=\sum_{v\in V}h_v,\qquad h=\tfrac14\log(1+\eta)\le\eta/4,\qquad \Dp=\Delta+1 .
+\end{equation}
+Then $\|h_v\|\le h$, the $h_v$ act on different factors of the vertex grouping and commute, $\bigotimes_vF_v=(1+\eta)^{N/4}e^H$, and
+\begin{equation}\label{eq:target}
+\frac{\psi}{\|\psi\|}=\Big(\bigotimes_vV_v\Big)\varphi,\qquad \varphi:=\frac{e^H\Omega}{\|e^H\Omega\|}\in\cV .
+\end{equation}
+Under $\eta\Delta\le1/64$ we have $\Dp h\le2\Delta\cdot\eta/4\le1/128$.
+
+\subsection{Edge supports and the vacuum commutator}
+
+For $S\subseteq V$ let $E(S)$ be the set of edges with at least one endpoint in $S$, and $N[S]$ the closed neighbourhood of $S$ (the vertices in $S$ or adjacent to $S$). Then $|N[S]|\le\Dp|S|$, and the endpoints of the edges in $E(S)$ lie in $N[S]$. An operator \emph{acts on} a set $F\subseteq E$ of edges if it has the form $X\otimes I$ with $X$ acting on $\bigotimes_{e\in F}(\mathbb C^{d_e}\otimes\mathbb C^{d_e})$ in the edge grouping; in the vertex grouping such an operator acts on the vertices that are endpoints of edges in $F$. Two operators acting on disjoint edge sets commute. If $E(S)\cap E(T)\neq\emptyset$, some edge has an endpoint in $S$ and an endpoint in $T$, so $T\cap N[S]\ne\emptyset$ and $S\cap N[T]\neq\emptyset$. Each $h_v$ acts on $E(\{v\})$ (it is a scalar if $v$ is isolated). Let $p_S=\bigotimes_{e\in E(S)}|\omega_e\rangle\langle\omega_e|$, extended by the identity, with $p_\emptyset=I$.
+
+\begin{lemma}\label{lem:vac}
+Let $X$ act on $E(S)$ and put $\mathcal D_SX=[X,p_S]$. Then $\mathcal D_SX$ acts on $E(S)$,
+\begin{equation}\label{eq:vac}
+(\mathcal D_SX)\Omega=\big(X-\ip{\Omega}{X\Omega}\big)\Omega,\qquad \|\mathcal D_SX\|\le\|X\|,
+\end{equation}
+and $\mathcal D_SX$ is anti-Hermitian if $X$ is Hermitian.
+\end{lemma}
+
+\begin{proof}
+Write $\Omega=\omega_{E(S)}\otimes\omega_{\rm rest}$. Then $X\Omega=(X\omega_{E(S)})\otimes\omega_{\rm rest}$, so $p_SX\Omega=\ip{\Omega}{X\Omega}\Omega$, while $Xp_S\Omega=X\Omega$. For the norm, $[X,p_S]=(1-p_S)Xp_S-p_SX(1-p_S)$ is block off-diagonal with respect to $p_S$, so its norm is the larger of the norms of the two blocks, each at most $\|X\|$. If $X=X^\dagger$ then $[X,p_S]^\dagger=[p_S,X]=-[X,p_S]$.
+\end{proof}
+
+\subsection{Tagged coefficients}
+
+For integers $n\ge1$ and nonempty $S\subseteq V$ define operators $G_{n,S}$ and $B_{n,S}$ by $G_{1,\{v\}}=h_v$, $G_{1,S}=0$ if $|S|\ne1$, $B_{n,S}=\mathcal D_SG_{n,S}$, and for $n\ge2$
+\begin{equation}\label{eq:rec}
+(n-1)\,G_{n,R}=\sum_{i+j=n}\ \sum_{S\cup T=R}\,[G_{i,S},B_{j,T}],
+\end{equation}
+where $i,j\ge1$ and $S,T$ range over nonempty vertex sets. Let $g_n=\max_{x\in V}\sum_{S\ni x}\|G_{n,S}\|$.
+
+\begin{lemma}\label{lem:rec}
+(a) Each $G_{n,R}$ is Hermitian and acts on $E(R)$; each $B_{n,R}$ is anti-Hermitian, acts on $E(R)$, and $\|B_{n,R}\|\le\|G_{n,R}\|$; and $G_{n,R}\ne0$ implies $|R|\le n$.
+(b) $g_n\le h\,(16\Dp h)^{n-1}$ for all $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+(a) Induction on $n$, the case $n=1$ being clear. In \eqref{eq:rec}, $G_{i,S}$ acts on $E(S)$ and $B_{j,T}$ on $E(T)$, so the commutator acts on $E(S)\cup E(T)=E(S\cup T)$, and vanishes unless $E(S)\cap E(T)\ne\emptyset$. The commutator of a Hermitian and an anti-Hermitian operator is Hermitian. Nonzero terms need $|S|\le i$, $|T|\le j$, hence $|R|\le n$. The statements on $B_{n,R}$ follow from Lemma~\ref{lem:vac}.
+
+(b) $g_1\le h$. Fix $x$ and $n\ge2$. By \eqref{eq:rec} and the triangle inequality, $(n-1)\sum_{R\ni x}\|G_{n,R}\|$ is at most the sum of $2\|G_{i,S}\|\,\|G_{j,T}\|$ over $i+j=n$ and over pairs $(S,T)$ with $x\in S\cup T$ and $E(S)\cap E(T)\neq\emptyset$. For pairs with $x\in S$, the set $T$ meets $N[S]$, which has at most $\Dp i$ vertices when $|S|\le i$; the sum over $T$ is at most $\Dp i\,g_j$, and then summing over $S\ni x$ gives at most $2\Dp i\,g_ig_j$. Pairs with $x\in T$ give at most $2\Dp j\,g_ig_j$ in the same way. Hence
+\begin{equation}\label{eq:gn}
+(n-1)\,g_n\le2\Dp n\sum_{i+j=n}g_ig_j,\qquad\text{so}\qquad g_n\le4\Dp\sum_{i+j=n}g_ig_j\quad(n\ge2),
+\end{equation}
+using $n/(n-1)\le2$. The sequence $a_1=h$, $a_n=4\Dp\sum_{i+j=n}a_ia_j$ is $a_n=h^n(4\Dp)^{n-1}\mathrm{Cat}_{n-1}$, since the Catalan numbers satisfy $\mathrm{Cat}_{n-1}=\sum_{i+j=n}\mathrm{Cat}_{i-1}\mathrm{Cat}_{j-1}$. By induction $g_n\le a_n$, and $\mathrm{Cat}_{n-1}\le4^{n-1}$.
+\end{proof}
+
+\subsection{The flow}
+
+\begin{proposition}\label{prop:flow}
+Assume $16\Dp h<1$. The series $G(t)=\sum_{n,S}t^{n-1}G_{n,S}$ and $B(t)=\sum_{n,S}t^{n-1}B_{n,S}$ converge absolutely for $|t|<(16\Dp h)^{-1}$, in particular on $[0,1]$. Let $U$ solve $U'(t)=U(t)B(t)$, $U(0)=I$. Then $U(t)$ is unitary, $G(t)=U(t)^\dagger HU(t)$, and
+\begin{equation}\label{eq:flow}
+U(1)\Omega=\varphi=\frac{e^H\Omega}{\|e^H\Omega\|}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The coefficients of order $n$ have total norm at most $\sum_x\sum_{S\ni x}\|G_{n,S}\|\le Ng_n$, which is at most $Nh(16\Dp h)^{n-1}$, and the same bound holds for $B$, so both series converge and may be differentiated termwise. The coefficient of $t^{n-2}$ in $[G(t),B(t)]$ is $\sum_{i+j=n}\sum_{S,T}[G_{i,S},B_{j,T}]=(n-1)\sum_RG_{n,R}$ by \eqref{eq:rec}. Hence $G'=[G,B]$ and $G(0)=H$. Since $B$ is anti-Hermitian, $X=U^\dagger U$ solves $X'=[X,B]$, $X(0)=I$, which the constant $I$ also solves; by uniqueness $U$ is unitary. Next, $(U^\dagger HU)'=B^\dagger U^\dagger HU+U^\dagger HUB=[U^\dagger HU,B]$, the same linear equation as for $G$ with the same initial value, so $G=U^\dagger HU$. Summing \eqref{eq:vac} over the tagged terms gives $B(t)\Omega=(G(t)-\ip{\Omega}{G(t)\Omega})\Omega$. For $y(t)=U(t)\Omega$ this gives, using $UG=HU$,
+\[
+y'=UB\Omega=HU\Omega-\ip{\Omega}{U^\dagger HU\Omega}\,U\Omega=Hy-\ip{y}{Hy}\,y .
+\]
+Then $z=e^{-tH}y$ satisfies $z'=-\ip{y}{Hy}z$ with $z(0)=\Omega$, so $z(t)=\lambda(t)\Omega$ with $\lambda(t)=\exp(-\int_0^t\ip{y}{Hy})>0$. Thus $y(t)=\lambda(t)e^{tH}\Omega$, and $\|y(t)\|=1$ fixes $\lambda(1)=\|e^H\Omega\|^{-1}$.
+\end{proof}
+
+\section{Dressed single-edge operators}\label{sec:dressed}
+
+Let $\cW$ be an auxiliary Hilbert space on which $B(t)$ acts as the identity. For an operator $O$ on $\cV\otimes\cW$ write $\cU(O)=U(1)OU(1)^\dagger$.
+
+\begin{lemma}\label{lem:dressed}
+Assume $16\Dp h<1$. Let $e_0=\{a,c\}$ be an edge and let $O$ act on $e_0$ and on $\cW$, with $\|O\|\le1$. Then $\cU(O)=\sum_{n\ge0}O_n$, with $O_0=O$, where for each $n\ge1$, $O_n$ is a finite sum of operators, each acting on $\cW$ and on a set of at most $2+\Dp n$ vertices. Let $s_n$ be the sum of the norms of these operators. Then
+\begin{equation}\label{eq:sn}
+s_n\le4h\,(16\Dp h)^{n-1}\sum_{r=1}^n\binom{n-1}{r-1}\frac{(n/8)^{r-1}}{r!}\le4e\,h\,(18e\Dp h)^{n-1}.
+\end{equation}
+If $O$ is Hermitian, so is every $O_n$. If $\eta\Delta\le1/64$, then
+\begin{equation}\label{eq:budget}
+\sum_{n\ge1}2^ns_n\le\frac{8eh}{1-36e\Dp h}\le100\,h\le25\,\eta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Dyson expansion.} Since $\frac{d}{dt}\big(U(t)OU(t)^\dagger\big)=U(t)[B(t),O]U(t)^\dagger$, iterating the integral form of this identity gives
+\[
+\cU(O)=O+\sum_{r\ge1}\int_{1\ge s_1\ge\cdots\ge s_r\ge0}\big[B(s_r),[B(s_{r-1}),\ldots,[B(s_1),O]\cdots]\big]\,ds .
+\]
+The remainder after $r$ iterations has norm at most $(2\beta)^r/r!$ with $\beta=\sup_{[0,1]}\|B\|<\infty$, so the series converges. Insert $B(s)=\sum_{j,T}s^{j-1}B_{j,T}$. A term is labelled by $r\ge1$ and a sequence $(j_1,T_1),\ldots,(j_r,T_r)$; it equals $c\,[B_{j_r,T_r},[\ldots,[B_{j_1,T_1},O]\cdots]]$ with $0\le c=\int\prod_\ell s_\ell^{j_\ell-1}ds\le1/r!$. Its weight is $n=j_1+\cdots+j_r$, and $O_n$ is the sum of the terms of weight $n$, of which there are finitely many. Since $N$ is finite, $\sum_{j,T}\|B_{j,T}\|\le N\sum_jg_j<\infty$, so the expansion is absolutely convergent (the terms of order $r$ have total norm at most $(2\sum_{j,T}\|B_{j,T}\|)^r/r!$); this justifies the exchange of sums and integrals and the regrouping.
+
+\emph{Supports.} By induction on $\ell$, the $\ell$-fold commutator acts on $\cW$ and on the edge set $\{e_0\}\cup E(T_1)\cup\cdots\cup E(T_\ell)$, whose endpoints lie in $W_\ell=\{a,c\}\cup N[T_1]\cup\cdots\cup N[T_\ell]$. Since $|T_\ell|\le j_\ell$ for nonzero terms, $|W_r|\le2+\Dp n$. If $O$ is Hermitian, each nested commutator is Hermitian, because the $B_{j,T}$ are anti-Hermitian, and $c$ is real.
+
+\emph{Norms.} The bracket with $B_{j_\ell,T_\ell}$ vanishes unless $E(T_\ell)$ meets the edge set of the previous commutator, that is, unless $T_\ell$ contains a vertex of $W_{\ell-1}$ (with $W_0=\{a,c\}$). For a fixed composition $(j_1,\ldots,j_r)$ of $n$, begin with the sum over $T_1$: it must contain $a$ or $c$, which costs at most $2g_{j_1}$. For $\ell\ge2$, $|W_{\ell-1}|\le2+\Dp(n-1)\le\Dp n$ because $\Dp\ge2$, so the sum over $T_\ell$ costs at most $\Dp n\,g_{j_\ell}$. Each bracket contributes a factor $2$ and $c\le1/r!$. With Lemma~\ref{lem:rec}(b),
+\[
+\frac{2^r}{r!}\,2g_{j_1}\prod_{\ell=2}^r(\Dp n\,g_{j_\ell})
+\le\frac{2^{r+1}(\Dp n)^{r-1}}{r!}\,h^r(16\Dp h)^{n-r}
+=4h(16\Dp h)^{n-1}\frac{(n/8)^{r-1}}{r!}.
+\]
+There are $\binom{n-1}{r-1}$ compositions of $n$ into $r$ parts, which gives the left inequality in \eqref{eq:sn}. For the second, $n^{r-1}/r!\le n^{r-1}/(r-1)!\le e^n$ and $\sum_r\binom{n-1}{r-1}8^{-(r-1)}=(9/8)^{n-1}$.
+
+\emph{Budget.} If $\eta\Delta\le1/64$ then $\Dp h\le1/128$ and $36e\Dp h\le36e/128<99/128$, so $\sum_{n\ge1}2^ns_n\le8eh\sum_{m\ge0}(36e\Dp h)^m\le8eh\cdot128/29<100h$, using $e<2.75$. Finally $h\le\eta/4$.
+\end{proof}
+
+\section{Search over the dressed tests: proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{The small-error search bound}
+
+A unitary query algorithm with $q$ queries to $x\in\{0,1\}^M$ acts on a workspace $\cW$ containing an address register with basis $\{|i\rangle\}_{i=1}^M$ and an answer qubit; it is a product $W_x=W_q\,O_x\,W_{q-1}\cdots O_x\,W_0$ of fixed unitaries $W_\ell$ on $\cW$ and the bit oracle $O_x|i,s\rangle|\cdot\rangle=|i,s\oplus x_i\rangle|\cdot\rangle$. It accepts with probability $p(x)=\|\Pi W_x|0\rangle\|^2$ for a fixed projector $\Pi$ on $\cW$.
+
+\begin{lemma}[Buhrman, Cleve, de Wolf and Zalka \cite{BCWZ99}]\label{lem:search}
+There is a universal constant $C_{\rm s}\ge1$ such that, for every integer $M\ge1$ and every $\epsilon$ with $2^{-M}\le\epsilon\le1/3$, there is a unitary query algorithm with $q\le C_{\rm s}\sqrt{M\log(1/\epsilon)}$ queries for which $|p(x)-[x=0^M]|\le\epsilon$ for all $x\in\{0,1\}^M$.
+\end{lemma}
+
+Theorem~3 in Section~3 of \cite{BCWZ99} gives the small-error search algorithm with $O(\sqrt{M\log(1/\epsilon)})$ queries. Verifying its returned index and accepting exactly when verification fails gives the required decision of $x=0^M$. Intermediate measurements may be deferred, and unused query slots may be padded using an answer qubit in the state $|+\rangle$. Taking $C_{\rm s}$ sufficiently large absorbs verification, rounding and the choice of logarithm. Thus Lemma~\ref{lem:search} is a consequence of that theorem; we do not evaluate $C_{\rm s}$ numerically here.
+
+\subsection{Embedding and dressed tests}
+
+Fix $1\le k\le N$ and put $\epsilon=\exp[-bk^2/(\Delta N)]$ with $b$ as in Theorem~\ref{thm:main}. If $\epsilon>1/3$, then $D_k(P)\le\|P-I/2\|\le1/2<2\epsilon$ and the left bound in \eqref{eq:main} holds. Assume $\epsilon\le1/3$.
+
+\emph{Embedding.} For each $v$ choose an ancilla space $\cR_v$ with a unit vector $|0_v\rangle$ and $\dim\cR_v\ge1+\dim\cH_v$, and an isometry $J_v:\cH_v\to\cV_v\otimes\cR_v$ with $J_vV_vx=x\otimes|0_v\rangle$ for $x\in\cV_v$. To construct it, define $J_v$ in this way on the range of $V_v$, where it is isometric, and map the orthogonal complement of that range isometrically into the orthogonal complement of $\cV_v\otimes|0_v\rangle$, which is large enough. Let $J=\bigotimes_vJ_v$ and $\tilde\cH=\bigotimes_v(\cV_v\otimes\cR_v)$. By \eqref{eq:target}, $J\psi/\|\psi\|=\varphi\otimes|0\cdots0\rangle$ and so
+\begin{equation}\label{eq:compress}
+P=J^\dagger\tilde PJ,\qquad\tilde P=|\varphi\rangle\langle\varphi|\otimes|0\cdots0\rangle\langle0\cdots0| .
+\end{equation}
+
+\emph{Tests.} There are $M=|E|+N\le\Delta N/2+N\le3\Delta N/2$ projectors on $\tilde\cH$: the edge defects $Q_e=I-|\omega_e\rangle\langle\omega_e|$, $e\in E$, and the ancilla defects $Q_v=I-|0_v\rangle\langle0_v|$, $v\in V$. They act on different tensor factors and commute, and their joint zero eigenspace is spanned by $\Omega\otimes|0\cdots0\rangle$. Let $\hat U=U(1)\otimes I_{\cR}$, which commutes with the ancilla defects, and set $\tilde Q_i=\hat UQ_i\hat U^\dagger$. The $\tilde Q_i$ commute, and by \eqref{eq:flow} their joint zero eigenspace is spanned by $\varphi\otimes|0\cdots0\rangle$.
+
+\emph{Oracle.} On $\cW\otimes\tilde\cH$ define
+\[
+\mathcal O=\sum_{i=1}^M|i\rangle\langle i|\otimes\Big[(I-\tilde Q_i)\otimes I_{\rm ans}+\tilde Q_i\otimes X_{\rm ans}\Big],
+\]
+where $X_{\rm ans}$ flips the answer qubit and the identity on the rest of $\cW$ is implicit. Each bracket is a self-inverse unitary, so $\mathcal O$ is a self-inverse unitary. For a syndrome $x\in\{0,1\}^M$ let $\Pi_x$ be the projector onto the joint eigenspace of the $\tilde Q_i$ with eigenvalues $x_i$; then $\sum_x\Pi_x=I$ and $\Pi_0=\tilde P$. On $\cW\otimes\operatorname{ran}\Pi_x$ the operator $\mathcal O$ acts as $O_x\otimes I$.
+
+\begin{lemma}\label{lem:effect}
+Take the algorithm of Lemma~\ref{lem:search}, replace each $O_x$ by $\mathcal O$, and let $\mathbb W$ be the resulting unitary on $\cW\otimes\tilde\cH$. Let $\iota:\tilde\cH\to\cW\otimes\tilde\cH$, $\iota\xi=|0\rangle\otimes\xi$, and $\mathcal E=\iota^\dagger\,\mathbb W^\dagger(\Pi\otimes I)\mathbb W\,\iota$. Then $\mathcal E=\sum_xp(x)\Pi_x$ and $\|\mathcal E-\tilde P\|\le\epsilon$.
+\end{lemma}
+
+\begin{proof}
+The fixed unitaries $W_\ell$ act on $\cW$ and commute with every $\Pi_x$, and so does $\mathcal O$. Hence $\mathbb W$ acts as $W_x\otimes I$ on $\cW\otimes\operatorname{ran}\Pi_x$, and $\mathcal E$ acts there as the scalar $\ip{0}{W_x^\dagger\Pi W_x0}=p(x)$. The norm of the block-diagonal operator $\mathcal E-\Pi_0$ is $\max_{x:\,\Pi_x\ne0}|p(x)-[x=0]|\le\epsilon$; degenerate syndrome spaces are covered.
+\end{proof}
+
+\subsection{Expansion and truncation by total support}
+
+For $T\subseteq V$ let $\fA_T$ be the set of operators on $\cW\otimes\tilde\cH$ of the form $Y\otimes I$, where $Y$ acts on $\cW\otimes\bigotimes_{v\in T}(\cV_v\otimes\cR_v)$, and let $\fA_{\le\ell}$ be the linear span of the $\fA_T$ with $|T|\le\ell$. Then $\fA_{\le\ell}\fA_{\le\ell'}\subseteq\fA_{\le\ell+\ell'}$, fixed unitaries on $\cW$ lie in $\fA_\emptyset$, and $\iota^\dagger Y\iota\in\cL_\ell$ (on $\tilde\cH$) for $Y\in\fA_{\le\ell}$.
+
+\emph{Grading of the oracle.} For an edge $e$, the undressed block $O^{(e)}=(I-Q_e)\otimes I_{\rm ans}+Q_e\otimes X_{\rm ans}$ is Hermitian, has norm one, and acts on $e$ and on the answer qubit. By Lemma~\ref{lem:dressed}, $\hat UO^{(e)}\hat U^\dagger=\sum_nO^{(e)}_n$ with $O^{(e)}_0=O^{(e)}$. For an ancilla defect, $\hat U$ acts trivially and the block has only its weight-zero part. Set $\mathcal O_n=\sum_i|i\rangle\langle i|\otimes O^{(i)}_n$, with $O^{(i)}_n=0$ for $n\ge1$ when $i$ is an ancilla defect. Then $\mathcal O=\sum_{n\ge0}\mathcal O_n$, $\mathcal O_0$ is the undressed oracle, a unitary in $\fA_{\le2}$, and for $n\ge1$, $\mathcal O_n\in\fA_{\le2+\Dp n}$. For $n\ge1$, set
+\[
+ c_n=4eh(18e\Dp h)^{n-1},\qquad c_0=1.
+\]
+The coefficientwise estimate of Lemma~\ref{lem:dressed} gives
+\[
+ \|\mathcal O_n\|=\max_i\|O^{(i)}_n\|\le c_n,
+ \qquad
+ \sum_{n\ge0}2^nc_n
+ \le1+\frac{8eh}{1-36e\Dp h}
+ \le1+25\eta.
+\]
+
+\emph{Number of calls.} The operator $\mathcal E$ contains $d=2q$ oracle calls, $q$ in $\mathbb W$ and $q$ in $\mathbb W^\dagger$ (recall $\mathcal O^\dagger=\mathcal O$). With $L=\log(1/\epsilon)=bk^2/(\Delta N)$ we have $L\le bN\le N\log2\le M\log 2$, so $\epsilon\ge2^{-M}$ and Lemma~\ref{lem:search} applies. Using $M\le3\Delta N/2$,
+\[
+d\le2C_{\rm s}\sqrt{ML}\le2C_{\rm s}\,k\sqrt{3b/2}\le k/8,
+\]
+because $b\le1/(384C_{\rm s}^2)$ is equivalent to $2C_{\rm s}\sqrt{3b/2}\le1/8$.
+
+\emph{Truncation.} Expanding each of the $d$ calls as $\sum_n\mathcal O_n$ writes $\mathcal E=\sum_{\nu}\iota^\dagger\mathcal E_{\nu}\iota$, an absolutely convergent sum over $\nu=(n_1,\ldots,n_d)\in\mathbb Z_{\ge0}^d$, where $\mathcal E_{\nu}$ denotes the corresponding term of $\mathbb W^\dagger(\Pi\otimes I)\mathbb W$ and uses $\mathcal O_{n_\ell}$ at the $\ell$-th call. All other factors ($W_\ell$, $W_\ell^\dagger$, $\Pi$) are contractions in $\fA_\emptyset$, and $\iota$ is an isometry, so with $|\nu|=\sum_\ell n_\ell$,
+\[
+\iota^\dagger\mathcal E_{\nu}\iota\in\cL_{2d+\Dp|\nu|},\qquad \|\mathcal E_{\nu}\|\le\prod_{\ell=1}^dc_{n_\ell}.
+\]
+Keep the terms with $2d+\Dp|\nu|\le k$, apply $\iota^\dagger(\cdot)\iota$ to their sum, and call the result $K_0\in\cL_k$. The discarded terms have $|\nu|>(k-2d)/\Dp$, so
+\[
+\|\mathcal E-K_0\|\le\sum_{|\nu|>(k-2d)/\Dp}\prod_\ell c_{n_\ell}
+\le2^{-(k-2d)/\Dp}\sum_{\nu}\prod_\ell2^{n_\ell}c_{n_\ell}
+\le2^{-(k-2d)/\Dp}(1+25\eta)^d .
+\]
+Here $k-2d\ge3k/4$, $\Dp\le2\Delta$, $\log2\ge2/3$, and $(1+25\eta)^d\le e^{25\eta d}\le e^{25d/(64\Delta)}\le e^{25k/(512\Delta)}$, using $\eta\le1/(64\Delta)$ and $d\le k/8$. Therefore
+\begin{equation}\label{eq:trunc}
+\|\mathcal E-K_0\|\le\exp\Big[-\Big(\frac14-\frac{25}{512}\Big)\frac k\Delta\Big]
+=\exp\Big[-\frac{103}{512}\,\frac k\Delta\Big]\le\exp\Big[-\frac{k}{5\Delta}\Big]\le\exp\Big[-\frac{k^2}{5\Delta N}\Big]\le\epsilon,
+\end{equation}
+using $k\le N$ and $b\le1/5$.
+
+\subsection{Conclusion of the proof}
+
+By Lemma~\ref{lem:effect} and \eqref{eq:trunc}, $\|\tilde P-K_0\|\le2\epsilon$. Replacing $K_0$ by its Hermitian part $(K_0+K_0^\dagger)/2\in\cL_k$ does not increase the distance to the Hermitian $\tilde P$. Let $K=J^\dagger\frac{K_0+K_0^\dagger}2J$. By \eqref{eq:compress}, $\|P-K\|=\|J^\dagger(\tilde P-\tfrac12(K_0+K_0^\dagger))J\|\le2\epsilon$. If $Y\otimes I$ acts on the vertices in $T$, then $J^\dagger(Y\otimes I)J=(J_T^\dagger YJ_T)\otimes I$ with $J_T=\bigotimes_{v\in T}J_v$, because $J_v^\dagger J_v=I$ at the other vertices; hence $K\in\cL_k$, and $K$ is Hermitian. This proves $D_k(P)\le2\exp[-bk^2/(\Delta N)]$.
+
+For the second bound in \eqref{eq:main}, put $x=bk^2/(\Delta N)$. We have $D_k(P)\le\min\{1/2,2e^{-x}\}$. If $x\le2\log2$ then $e^{-x/2}\ge1/2$; if $x\ge2\log2$ then $2e^{-x}\le e^{-x/2}$. In both cases $D_k(P)\le e^{-x/2}$. \qed
+
+\begin{remark}[what was used]
+Besides Lemma~\ref{lem:search}, the proof uses only: the product structure of $\Omega$ over edges (Lemma~\ref{lem:vac}); commutation of the $h_v$ and the bound $\Dp h\le1/128$; and isometric compressions, which preserve $\cL_k$ and do not increase norms. The bond and physical dimensions never enter.
+\end{remark}
+
+\section{Product measurements}\label{sec:meas}
+
+\begin{proof}[Proof of Corollary~\ref{cor:meas}]
+Let $\{M_{v,x}\}_{x\in X_v}$ be the POVM at $v$, with finite outcome set $X_v$, and let $Y_v:\cH_v\to\cH_v\otimes\mathbb C^{X_v}$, $Y_v\xi=\sum_x\sqrt{M_{v,x}}\,\xi\otimes|x\rangle$, be its Naimark isometry. The maps $Y_vA_v$ satisfy Definition~\ref{def:peps} with the same $\eta$, since $(Y_vA_v)^\dagger Y_vA_v=A_v^\dagger A_v$. Let $\psi'=(\bigotimes_vY_v)\psi$ and $P'$ be its projector; Theorem~\ref{thm:main} applies to $P'$ with the same $N$ and $\Delta$. With $\Pi_x=\bigotimes_v(I\otimes|x_v\rangle\langle x_v|)$, the outcome string $x$ has probability $\ip{\psi'}{\Pi_x\psi'}/\|\psi'\|^2$.
+
+Fix $a$ and $t$. If $t>N$, the events $\{S\le a\}$ and $\{S\ge a+t\}$ cannot both have positive probability, since $S$ takes values in an interval of length at most $N$. If $t=0$, then \eqref{eq:cat} is immediate because its right side is one. If $0<t<2$, the two events are disjoint, so the left side of \eqref{eq:cat} is at most $1/4$, while $\exp[-bt^2/(4\Delta N)]\ge e^{-b}\ge e^{-1/5}>1/4$. Let $2\le t\le N$ and $k=\lceil t\rceil-1$, so $1\le k\le N$, $k<t$ and $k\ge t/2$. Put $\Pi_A=\sum_{S(x)\le a}\Pi_x$ and $\Pi_B=\sum_{S(y)\ge a+t}\Pi_y$. For such $x,y$, $S(y)-S(x)\ge t>k$, and the score at one vertex changes by at most one, so $x$ and $y$ differ at more than $k$ vertices. If $Z$ acts on a set $T$ of at most $k$ vertices, some vertex $v\notin T$ has $x_v\ne y_v$, and the factor at $v$ of $\Pi_xZ\Pi_y$ is $(I\otimes|x_v\rangle\langle x_v|)(I\otimes|y_v\rangle\langle y_v|)=0$. Hence $\Pi_AK\Pi_B=0$ for every $K\in\cL_k$, and
+\[
+\sqrt{\Pr(S\le a)\Pr(S\ge a+t)}=\big\|\Pi_AP'\Pi_B\big\|=\big\|\Pi_A(P'-K)\Pi_B\big\|\le\|P'-K\| .
+\]
+Taking the infimum over $K$ and using the second bound in \eqref{eq:main}, the product of probabilities is at most $\exp[-bk^2/(\Delta N)]\le\exp[-bt^2/(4\Delta N)]$.
+
+For a median $m$, $\Pr(S\le m)\ge1/2$ and $\Pr(S\ge m)\ge1/2$, so \eqref{eq:cat} gives $\Pr(S\ge m+t)\le2\exp[-bt^2/(4\Delta N)]$ and the same for $\Pr(S\le m-t)$. Integrating, $|\mathbb ES-m|\le\mathbb E|S-m|\le\int_0^\infty4e^{-bt^2/(4\Delta N)}dt=4\sqrt{\pi\Delta N/b}=:\mu_0$. For $t\ge2\mu_0$, $\Pr(|S-\mathbb ES|\ge t)\le\Pr(|S-m|\ge t/2)\le4\exp[-bt^2/(16\Delta N)]$. For $t<2\mu_0$, $bt^2/(16\Delta N)<4\pi$ and the stated bound exceeds one.
+\end{proof}
+
+\begin{remark}[general outcome spaces]\label{rem:binning}
+Let each local measurement have an arbitrary measurable outcome space, and choose $a_v$ such that its measurable score satisfies $f_v\in[a_v,a_v+1]$. For $\delta>0$, define
+\[
+ f_{v,\delta}=a_v+\delta\left\lfloor\frac{f_v-a_v}{\delta}\right\rfloor,
+ \qquad S_\delta=\sum_v f_{v,\delta}.
+\]
+These scores take finitely many values, remain in $[a_v,a_v+1]$, and satisfy $0\le S-S_\delta<N\delta$. Their level sets define finite coarse-grained POVMs, so Corollary~\ref{cor:meas} applies to $S_\delta$ with the same constants. For $t>0$, take $0<\delta<t/N$; the case $t=0$ is immediate. Since $\Pr(S\le a)\le\Pr(S_\delta\le a)$ and $\Pr(S\ge a+t)\le\Pr(S_\delta\ge a+t-N\delta)$, \eqref{eq:cat} holds for $S$ with $t$ replaced by $t-N\delta$, and letting $\delta\to0$ gives \eqref{eq:cat} for $S$. The median and mean statements follow as before.
+\end{remark}
+
+\begin{remark}[a width scale is necessary]\label{rem:width}
+Without a bound on the score range no Gaussian bound uniform in the scores can hold. A single vertex may carry the trivial POVM $M(ds)=I\,\mu(ds)$ for any probability measure $\mu$ on $\mathbb R$, such as a Cauchy law or a fair choice between $\pm M_0$ with $M_0$ large; the score distribution then does not depend on the state. Corollary~\ref{cor:meas} is therefore stated for scores of bounded range, and the variance proxy scales with the square of the range.
+\end{remark}
+
+\section{Further directions}\label{sec:further}
+
+(i) \emph{Dependence on the degree.} Theorem~\ref{thm:main} has $\Delta N$ in the denominator of the exponent, because the number of tests is $O(\Delta N)$ and each dressed test reaches $O(\Delta)$ vertices per unit of weight. Remark~\ref{rem:sharp} shows that the form $k^2/N$ is attained at $\Delta=1$. Whether the power of $\Delta$ is optimal, for the projector and for the measurement tails, is left open. (ii) \emph{The threshold.} The condition $\eta\Delta\le1/64$ is a convenient sufficient condition and has not been optimized. Coherent versions of low-temperature classical Gibbs states \cite{VWPC06} provide related PEPS examples with macroscopic magnetization fluctuations. The standard tensors in that construction need not satisfy Definition~\ref{def:peps}, so we do not use it here to establish necessity of a quantitative filter restriction within our injective class. Remark~\ref{rem:ghz} establishes that arbitrary entangled boundary data cannot be admitted. (iii) \emph{Explicit constants.} Tracking the constants in the search-to-decision conversion would give a numerical value of $C_{\rm s}$ and hence of $b$. (iv) \emph{Beyond weak filters.} It would be natural to seek analogous bounds for PEPS whose tensors are injective but not close to isometries, for instance under a uniform gap assumption for a parent Hamiltonian.
+
+\section*{Ancillary files}
+
+{\sloppy The folder \texttt{anc/} contains three scripts with their outputs and SHA-256 checksums. \texttt{constants\_check.py} checks the stated numerical constant comparisons using exact rational arithmetic and certified rational enclosures, and checks the recurrence and composition estimates through $n=300$. The all-order and parameter-uniform statements are established by the analytic proofs above. \texttt{flow\_check.py} builds the coefficients of \S\ref{sec:flow} on a triangle, a four-cycle and a five-vertex path with qubit bonds and random filters, integrates the flow, and compares $U(1)\Omega$ with $\varphi$ (agreement to about $10^{-14}$). It also compares the weight-graded parts of a dressed edge defect with \eqref{eq:sn} and checks their supports. \texttt{path3\_certificate.py} gives the exact bounds of Remark~\ref{rem:path}. These are finite checks; the proofs above do not depend on them.\par}
+
+\section*{AI-use statement}
+
+Anthropic Claude Code (Claude Opus 5.5) and OpenAI Codex (GPT-6.2) were used for derivations, scripts, checks and writing; OpenAI ChatGPT (GPT-6 Pro) for referee reports and literature checks; DeepSeek for applying agreed referee edits. There has been no human peer review; the author is responsible for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{AM23} Anurag Anshu and Tony Metger. Concentration bounds for quantum states and limitations on the QAOA from polynomial approximations. Quantum 7, 999 (2023). \href{https://doi.org/10.22331/q-2023-05-11-999}{DOI 10.22331/q-2023-05-11-999}.
+
+
+
+\bibitem{BCWZ99} Harry Buhrman, Richard Cleve, Ronald de Wolf and Christof Zalka. Bounds for small-error and zero-error quantum algorithms. Proceedings of the 40th IEEE Symposium on Foundations of Computer Science (FOCS 1999), 358--368. \href{https://doi.org/10.1109/SFFCS.1999.814607}{DOI 10.1109/SFFCS.1999.814607}; \href{https://arxiv.org/abs/cs/9904019}{arXiv:cs/9904019}.
+
+\bibitem{dW08} Ronald de Wolf. A note on quantum algorithms and the minimal degree of $\epsilon$-error polynomials for symmetric functions. Quantum Information and Computation 8(10), 943--950 (2008). \href{https://arxiv.org/abs/0802.1816}{arXiv:0802.1816}.
+
+\bibitem{BBdVW01} Robert Beals, Harry Buhrman, Richard Cleve, Michele Mosca and Ronald de Wolf. Quantum lower bounds by polynomials. Journal of the ACM 48, 778--797 (2001). \href{https://doi.org/10.1145/502090.502097}{DOI 10.1145/502090.502097}.
+
+\bibitem{AALV09} Dorit Aharonov, Itai Arad, Zeph Landau and Umesh Vazirani. The detectability lemma and quantum gap amplification. Proceedings of the 41st ACM Symposium on Theory of Computing (STOC 2009), 417--426. \href{https://arxiv.org/abs/0811.3412}{arXiv:0811.3412}.
+
+\bibitem{AAV16} Anurag Anshu, Itai Arad and Thomas Vidick. Simple proof of the detectability lemma and spectral gap amplification. Physical Review B 93, 205142 (2016). \href{https://doi.org/10.1103/PhysRevB.93.205142}{DOI 10.1103/PhysRevB.93.205142}.
+
+\bibitem{AAG22} Anurag Anshu, Itai Arad and David Gosset. An area law for 2D frustration-free spin systems. Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing, 12--18 (2022). \href{https://doi.org/10.1145/3519935.3519962}{DOI 10.1145/3519935.3519962}; full version \href{https://arxiv.org/abs/2103.02492}{arXiv:2103.02492}.
+
+\bibitem{VC04} Frank Verstraete and J. Ignacio Cirac. Renormalization algorithms for quantum-many body systems in two and higher dimensions. Preprint (2004). \href{https://arxiv.org/abs/cond-mat/0407066}{arXiv:cond-mat/0407066}.
+
+\bibitem{PVCW08} David P\'erez-Garc\'{\i}a, Frank Verstraete, J. Ignacio Cirac and Michael M. Wolf. PEPS as unique ground states of local Hamiltonians. Quantum Information and Computation 8, 650--663 (2008). \href{https://arxiv.org/abs/0707.2260}{arXiv:0707.2260}.
+
+\bibitem{SCP10} Norbert Schuch, J. Ignacio Cirac and David P\'erez-Garc\'{\i}a. PEPS as ground states: degeneracy and topology. Annals of Physics 325, 2153--2192 (2010). \href{https://doi.org/10.1016/j.aop.2010.05.008}{DOI 10.1016/j.aop.2010.05.008}; \href{https://arxiv.org/abs/1001.3807}{arXiv:1001.3807}.
+
+\bibitem{CPSV21} J. Ignacio Cirac, David P\'erez-Garc\'{\i}a, Norbert Schuch and Frank Verstraete. Matrix product states and projected entangled pair states: concepts, symmetries, theorems. Reviews of Modern Physics 93, 045003 (2021). \href{https://doi.org/10.1103/RevModPhys.93.045003}{DOI 10.1103/RevModPhys.93.045003}.
+
+\bibitem{VWPC06} F. Verstraete, M. M. Wolf, D. P\'{e}rez-Garc\'{\i}a and J. I. Cirac. Criticality, the area law, and the computational power of projected entangled pair states. Physical Review Letters 96, 220601 (2006). \href{https://doi.org/10.1103/PhysRevLett.96.220601}{DOI 10.1103/PhysRevLett.96.220601}.
+
+\bibitem{KLP19} Michael J. Kastoryano, Angelo Lucia and David P\'{e}rez-Garc\'{\i}a. Locality at the boundary implies gap in the bulk for 2D PEPS. Communications in Mathematical Physics 366, 895--926 (2019). \href{https://doi.org/10.1007/s00220-019-03404-9}{DOI 10.1007/s00220-019-03404-9}.
+
+\bibitem{Yar05} D. A. Yarotsky. Uniqueness of the ground state in weak perturbations of non-interacting gapped quantum lattice systems. Journal of Statistical Physics 118, 119--144 (2005). \href{https://doi.org/10.1007/s10955-004-8780-x}{DOI 10.1007/s10955-004-8780-x}.
+
+\bibitem{HW05} M. B. Hastings and Xiao-Gang Wen. Quasiadiabatic continuation of quantum states: the stability of topological ground-state degeneracy and emergent gauge invariance. Physical Review B 72, 045141 (2005). \href{https://doi.org/10.1103/PhysRevB.72.045141}{DOI 10.1103/PhysRevB.72.045141}.
+
+\bibitem{BMNS12} Sven Bachmann, Spyridon Michalakis, Bruno Nachtergaele and Robert Sims. Automorphic equivalence within gapped phases of quantum lattice systems. Communications in Mathematical Physics 309, 835--871 (2012). \href{https://doi.org/10.1007/s00220-011-1380-0}{DOI 10.1007/s00220-011-1380-0}.
+
+\bibitem{DRS17} Wojciech De Roeck and Marius Sch\"utz. An exponentially local spectral flow for possibly non-self-adjoint perturbations of non-interacting quantum spins, inspired by KAM theory. Letters in Mathematical Physics 107, 505--532 (2017). \href{https://doi.org/10.1007/s11005-016-0913-z}{DOI 10.1007/s11005-016-0913-z}; \href{https://arxiv.org/abs/1512.07612}{arXiv:1512.07612}.
+
+\bibitem{HWM25} Dylan Harley, Freek Witteveen and Daniel Malz. Computational complexity of injective projected entangled pair states. Preprint (2025). \href{https://arxiv.org/abs/2509.19963}{arXiv:2509.19963}.
+
+\bibitem{Mid26} Siddhant Midha, Yifan F. Zhang, Daniel Malz, Dmitry A. Abanin and Sarang Gopalakrishnan. Algorithmic Locality of Quantum Tensor Network Belief Propagation. Preprint (2026). \href{https://arxiv.org/abs/2604.21919}{arXiv:2604.21919}.
+
+\bibitem{Kas26} Michael J. Kastoryano. Spectral Gap of the Hexagonal AKLT Model via Boundary-State Factorization. Preprint (2026). \href{https://arxiv.org/abs/2609.27993}{arXiv:2609.27993}.
+
+\end{thebibliography}
+\end{document}

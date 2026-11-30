@@ -1,0 +1,39 @@
+[triangle, threshold] N=3, |E|=3, Delta=2, h=0.00195, 16Dh=0.0934
+  (3.5) max_(2<=n<=nmax) g_n / [h(16Dh)^(n-1)] = 0.0762 <= 1  OK
+  (3.6) ||U(1)Omega - e^H Omega/||e^H Omega|| || = 1.53e-15, ||U^*U - I|| = 4.55e-15
+  dressed defect: ||sum_(n<=5) Q_n - U Q U^*|| = 4.33e-15
+    (tail bound from (4.1): 5.6e-05)
+    weight 1: ||Q_n|| = 1.935e-03  <=  4eh(18eDh)^(n-1) = 2.115e-02
+    weight 2: ||Q_n|| = 5.590e-06  <=  4eh(18eDh)^(n-1) = 6.041e-03
+    weight 3: ||Q_n|| = 1.416e-08  <=  4eh(18eDh)^(n-1) = 1.725e-03
+    weight 4: ||Q_n|| = 3.652e-11  <=  4eh(18eDh)^(n-1) = 4.927e-04
+    weight 5: ||Q_n|| = 8.781e-14  <=  4eh(18eDh)^(n-1) = 1.407e-04
+[4-cycle, threshold] N=4, |E|=4, Delta=2, h=0.00195, 16Dh=0.0934
+  (3.5) max_(2<=n<=nmax) g_n / [h(16Dh)^(n-1)] = 0.0934 <= 1  OK
+  (3.6) ||U(1)Omega - e^H Omega/||e^H Omega|| || = 2.15e-15, ||U^*U - I|| = 4.00e-15
+  dressed defect: ||sum_(n<=5) Q_n - U Q U^*|| = 3.78e-15
+    (tail bound from (4.1): 5.6e-05)
+    weight 1: ||Q_n|| = 2.034e-03  <=  4eh(18eDh)^(n-1) = 2.115e-02
+    weight 2: ||Q_n|| = 5.495e-06  <=  4eh(18eDh)^(n-1) = 6.041e-03
+    weight 3: ||Q_n|| = 1.334e-08  <=  4eh(18eDh)^(n-1) = 1.725e-03
+    weight 4: ||Q_n|| = 3.522e-11  <=  4eh(18eDh)^(n-1) = 4.927e-04
+    weight 5: ||Q_n|| = 8.298e-14  <=  4eh(18eDh)^(n-1) = 1.407e-04
+[triangle, h=0.015] N=3, |E|=3, Delta=2, h=0.01500, 16Dh=0.7200
+  (3.5) max_(2<=n<=nmax) g_n / [h(16Dh)^(n-1)] = 0.0804 <= 1  OK
+  (3.6) ||U(1)Omega - e^H Omega/||e^H Omega|| || = 1.43e-15, ||U^*U - I|| = 2.66e-15
+  dressed defect: ||sum_(n<=5) Q_n - U Q U^*|| = 5.91e-11
+    weight 1: ||Q_n|| = 1.467e-02  <=  4eh(18eDh)^(n-1) = 1.631e-01
+    weight 2: ||Q_n|| = 3.253e-04  <=  4eh(18eDh)^(n-1) = 3.591e-01
+    weight 3: ||Q_n|| = 6.561e-06  <=  4eh(18eDh)^(n-1) = 7.907e-01
+    weight 4: ||Q_n|| = 1.418e-07  <=  4eh(18eDh)^(n-1) = 1.741e+00
+    weight 5: ||Q_n|| = 2.900e-09  <=  4eh(18eDh)^(n-1) = 3.833e+00
+[path P5, h=0.015] N=5, |E|=4, Delta=2, h=0.01500, 16Dh=0.7200
+  (3.5) max_(2<=n<=nmax) g_n / [h(16Dh)^(n-1)] = 0.0924 <= 1  OK
+  (3.6) ||U(1)Omega - e^H Omega/||e^H Omega|| || = 1.00e-14, ||U^*U - I|| = 3.44e-15
+  dressed defect: ||sum_(n<=3) Q_n - U Q U^*|| = 1.78e-07
+    weight 1: ||Q_n|| = 1.764e-02  <=  4eh(18eDh)^(n-1) = 1.631e-01
+    weight 2: ||Q_n|| = 4.077e-04  <=  4eh(18eDh)^(n-1) = 3.591e-01
+    weight 3: ||Q_n|| = 7.989e-06  <=  4eh(18eDh)^(n-1) = 7.907e-01
+  weight-1 part commutes with all Paulis on edges [(2, 3), (3, 4)]  OK
+  weight-2 part commutes with all Paulis on edges [(3, 4)]  OK
+all flow checks passed
